@@ -41,7 +41,7 @@ func main() {
 
 	task, err := client.Tasks.Run(context.Background(), hiapi.RunParams{
 		Model: "seedance-2.0",
-		Input: map[string]any{"prompt": "a cyan glass data center", "resolution": "1080p"},
+		Input: map[string]any{"aspect_ratio": "16:9", "prompt": "a cyan glass data center", "resolution": "1080p"},
 		OnUpdate: func(t *hiapi.Task) { log.Println("status:", t.Status) },
 	})
 	if err != nil {
@@ -72,7 +72,7 @@ ctx := context.Background()
 
 created, err := client.Tasks.Create(ctx, hiapi.CreateParams{
 	Model:    "seedance-2.0",
-	Input:    map[string]any{"prompt": "...", "resolution": "720p"},
+	Input:    map[string]any{"aspect_ratio": "16:9", "prompt": "...", "resolution": "720p"},
 	Callback: map[string]any{"url": "https://your-app.com/hiapi/callback", "when": "final"},
 })
 if err != nil {
@@ -121,7 +121,7 @@ task submission safe to retry — retrying the same key + same body within about
 ```go
 created, err := client.Tasks.Create(ctx, hiapi.CreateParams{
 	Model:          "seedance-2.0",
-	Input:          map[string]any{"prompt": "..."},
+	Input:          map[string]any{"aspect_ratio": "16:9", "prompt": "..."},
 	IdempotencyKey: "order-8472:video", // a stable key you derive per job
 })
 if err != nil {
