@@ -20,10 +20,11 @@ func main() {
 	}
 
 	task, err := client.Tasks.Run(context.Background(), hiapi.RunParams{
-		Model: "seedance-2-0",
+		Model: "seedance-2.0",
 		Input: map[string]any{
-			"prompt":     "a cyan glass data center, slow dolly in",
-			"resolution": "1080p",
+			"aspect_ratio": "16:9",
+			"prompt":       "a cyan glass data center, slow dolly in",
+			"resolution":   "1080p",
 		},
 		OnUpdate: func(t *hiapi.Task) {
 			log.Printf("status: %s", t.Status)
